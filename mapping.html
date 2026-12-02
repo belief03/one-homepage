@@ -62,6 +62,18 @@
     @media (max-width: 640px) {
       input, select, textarea { font-size: 16px; }
     }
+
+    /* プランB：50,000円が回転して0円に着地 */
+    .price-flip__viewport {
+      perspective: 700px;
+    }
+    .price-flip__rotor {
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-end;
+      transform-origin: center center;
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-brand selection:text-white pb-20 md:pb-0">
@@ -702,11 +714,14 @@
                   <span class="text-base font-bold text-slate-800">円〜</span>
                 </div>
               </div>
-              <div class="border-t border-blue-200/80 pt-3 flex items-baseline justify-between">
+              <div class="border-t border-blue-200/80 pt-3 flex flex-col items-stretch gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
                 <span class="text-sm font-bold text-slate-700">Mapping初期導入費</span>
-                <div>
-                  <span class="font-num text-3xl sm:text-4xl font-black text-brand-accent">0</span>
-                  <span class="text-base font-bold text-slate-800">円</span>
+                <div class="price-flip self-end sm:self-auto" data-price-flip aria-label="通常50,000円が0円">
+                  <div class="price-flip__viewport">
+                    <div class="price-flip__rotor" aria-hidden="true">
+                      <span class="price-flip__num font-num text-3xl sm:text-4xl font-black leading-none text-brand-accent">0</span><span class="text-base font-bold text-slate-800">円</span>
+                    </div>
+                  </div>
                 </div>
               </div>
               <p class="text-xs text-slate-600 font-bold text-right">
@@ -1134,6 +1149,55 @@
       formSuccess.classList.add('hidden');
       demoForm.classList.remove('hidden');
     }
+
+    // プランBの初期導入費：見えたら 50,000円 が回転して 0円 に着地
+    (function () {
+      var el = document.querySelector('[data-price-flip]');
+      if (!el) return;
+      var rotor = el.querySelector('.price-flip__rotor');
+      var num = el.querySelector('.price-flip__num');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !rotor || !num || !rotor.animate || !('IntersectionObserver' in window)) return;
+
+      num.textContent = '50,000';
+      num.classList.remove('text-brand-accent');
+      num.classList.add('text-slate-900');
+
+      function showZero() {
+        num.textContent = '0';
+        num.classList.remove('text-slate-900');
+        num.classList.add('text-brand-accent');
+      }
+
+      function play() {
+        var away = rotor.animate([
+          { transform: 'rotateX(0deg)' },
+          { transform: 'rotateX(-90deg)' }
+        ], { duration: 460, easing: 'cubic-bezier(.55, .05, .75, .45)', fill: 'forwards' });
+
+        away.onfinish = function () {
+          showZero();
+          rotor.animate([
+            { transform: 'rotateX(90deg)' },
+            { transform: 'rotateX(-16deg)', offset: 0.58 },
+            { transform: 'rotateX(6deg)', offset: 0.8 },
+            { transform: 'rotateX(0deg)' }
+          ], { duration: 620, easing: 'cubic-bezier(.16, .8, .28, 1)', fill: 'forwards' });
+        };
+      }
+
+      var played = false;
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting || played) return;
+          played = true;
+          window.setTimeout(play, 420);
+          observer.disconnect();
+        });
+      }, { threshold: 0.6 });
+
+      observer.observe(el);
+    })();
   </script>
 </body>
 </html>
