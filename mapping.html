@@ -1,451 +1,1139 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>政治活動と選挙実務を「1つのシステム」で完結。｜Mapping</title>
-  <meta name="description" content="議員事務所・立候補予定者様へ。まだ続けますか？紙の住宅地図とExcelでの管理。政治活動と選挙実務を「1つのシステム」で完結。">
-  <meta name="robots" content="index,follow">
-  <meta name="theme-color" content="#0F3B82">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>政治活動支援システム『Mapping』｜Create-to-one（クリエイト・トゥ・ワン）</title>
   <link rel="canonical" href="https://create-to-one.com/mapping.html">
-  <link rel="icon" href="images/mapping-icon.png">
+  <!-- Mapping公式アプリアイコン（ファビコン） -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f8fafc'/%3E%3Cstop offset='100%25' stop-color='%23dbeafe'/%3E%3C/linearGradient%3E%3ClinearGradient id='pin' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='50%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23bg)'/%3E%3Cpath d='M0 60 L100 40 M0 82 L100 62 M25 45 L45 100 M65 38 L85 100' stroke='%23ffffff' stroke-width='5'/%3E%3Cpath d='M8 62 L23 59 L31 82 L14 86 Z' fill='%2386efac' opacity='0.65'/%3E%3Cpath d='M42 54 L63 50 L71 73 L49 78 Z' fill='%23bae6fd' opacity='0.75'/%3E%3Cellipse cx='50' cy='72' rx='30' ry='11' fill='none' stroke='%2338bdf8' stroke-width='2.5' opacity='0.6'/%3E%3Cellipse cx='50' cy='72' rx='18' ry='6.5' fill='none' stroke='%230284c7' stroke-width='2.5' opacity='0.85'/%3E%3Cpath d='M16 62 C6 50 38 30 84 26 C95 36 66 56 26 65' fill='none' stroke='%2306b6d4' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='84' cy='26' r='4.5' fill='%23ffffff'/%3E%3Cpath d='M50 13 C35 13 24 24 24 39 C24 55 50 72 50 72 C50 72 76 55 76 39 C76 24 65 13 50 13 Z' fill='url(%23pin)'/%3E%3Ccircle cx='50' cy='38' r='10.5' fill='%23ffffff'/%3E%3C/svg%3E">
+  <!-- Google Fonts: Noto Sans JP & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#1D63B8',
+              dark: '#0F3D7A',
+              light: '#e8f0fa',
+              bg: '#f4f7fb',
+              accent: '#e67e22',
+              accentHover: '#d35400',
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans JP"', '"Inter"', 'sans-serif'],
+            num: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    :root{
-      --navy:#0F3B82;
-      --blue:#1652B4;
-      --ink:#1a2744;
-      --muted:#3e4e68;
-      --line:#d5e0ef;
-      --card:#ffffff;
-      --sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Yu Gothic UI",Meiryo,sans-serif;
-      --header:68px;
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      color: #1e293b;
+      background-color: #ffffff;
     }
-    *{box-sizing:border-box;}
-    html{scroll-behavior:smooth;}
-    body{
-      margin:0;
-      font-family:var(--sans);
-      font-size:16px;
-      line-height:1.7;
-      color:var(--ink);
-      background-color:#eef3fb;
-      background-image:
-        linear-gradient(rgba(22,82,180,.16) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(22,82,180,.16) 1px, transparent 1px);
-      background-size:24px 24px;
+    /* スマホ実機モックアップの立体シャドウ */
+    .phone-shadow {
+      box-shadow: 0 25px 50px -12px rgba(15, 61, 122, 0.28), 0 0 0 1px rgba(15, 23, 42, 0.08);
     }
-    a{color:var(--navy);}
-    img{max-width:100%;height:auto;}
-    .skip{position:absolute;left:.6rem;top:.4rem;transform:translateY(-150%);background:#fff;padding:.35rem .6rem;z-index:80;}
-    .skip:focus{transform:none;}
-    .site-head{
-      position:fixed;top:0;left:0;right:0;z-index:40;
-      height:var(--header);
-      background:#fff;
-      border-bottom:1px solid var(--line);
+    /* Q&Aアコーディオンのアニメーション */
+    .faq-answer {
+      transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
     }
-    .site-head__inner{
-      height:100%;
-      width:min(1120px,calc(100% - 1.5rem));
-      margin:0 auto;
-      display:flex;align-items:center;gap:.8rem;
+    .faq-item.active .faq-answer {
+      max-height: 320px;
+      opacity: 1;
     }
-    .brand{display:flex;align-items:center;gap:.5rem;text-decoration:none;color:var(--navy);flex:0 0 auto;}
-    .brand img{width:40px;height:40px;object-fit:contain;}
-    .brand strong{display:block;font-size:1.15rem;line-height:1.05;}
-    .brand small{display:block;margin-top:.1rem;font-size:.68rem;font-weight:700;color:#5d6d86;}
-    .nav{display:flex;align-items:center;gap:.9rem;margin-left:auto;}
-    .nav a{color:var(--navy);font-size:.82rem;font-weight:700;text-decoration:none;white-space:nowrap;}
-    .nav a:hover{color:var(--blue);}
-    .nav-cta,.head-cta{
-      display:inline-flex;align-items:center;justify-content:center;
-      min-height:38px;padding:.35rem .9rem;border-radius:8px;
-      background:var(--navy);color:#fff !important;font-weight:800;text-decoration:none;white-space:nowrap;
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
     }
-    .nav-cta:hover,.head-cta:hover{background:var(--blue);}
-    .menu-btn{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;}
-    .menu-btn span{display:block;width:16px;height:2px;margin:4px auto;background:var(--navy);}
-    main{padding-top:var(--header);}
-    section{scroll-margin-top:calc(var(--header) + .4rem);padding:3.2rem 0;}
-    .wrap{width:min(1040px,calc(100% - 1.6rem));margin:0 auto;}
-    .hero{padding:2.6rem 0 1.4rem;}
-    .hero__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(240px,.8fr);gap:1.4rem;align-items:center;}
-    .eyebrow{margin:0 0 .6rem;color:var(--blue);font-weight:800;font-size:.95rem;}
-    h1{margin:0;color:var(--navy);font-size:clamp(1.45rem,2.5vw,2rem);line-height:1.5;font-weight:800;}
-    h1 span{display:block;}
-    @media(min-width:901px){
-      h1 span:last-child{white-space:nowrap;}
+    @media (max-width: 640px) {
+      input, select, textarea { font-size: 16px; }
     }
-    .hero__dog{display:flex;justify-content:center;}
-    .hero__dog img{width:min(280px,70vw);background:transparent;}
-    .phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.6rem 0 0;padding:0;list-style:none;}
-    .phone{
-      margin:0;background:#fff;border:3px solid var(--navy);border-radius:28px;padding:.7rem .55rem .8rem;
-      box-shadow:0 8px 0 rgba(15,59,130,.12);
-    }
-    .phone__bar{width:42%;height:6px;margin:0 auto .45rem;border-radius:999px;background:#d5e0ef;}
-    .phone__screen{display:block;width:100%;height:280px;object-fit:cover;border-radius:16px;background:#dfe7f3;}
-    .sec-h{
-      margin:0 0 1.2rem;text-align:center;color:var(--navy);
-      font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.45;font-weight:800;
-    }
-    .cards,.plans,.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;margin:0;padding:0;list-style:none;}
-    .card,.plan,.step,.value{
-      background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1rem 1.1rem;
-    }
-    .card h3,.plan h3,.step h3,.value h3{margin:0 0 .4rem;color:var(--navy);font-size:1.02rem;line-height:1.5;}
-    .card p,.step p{margin:0;color:var(--muted);font-size:.95rem;}
-    .values{display:grid;gap:.75rem;margin:0;padding:0;list-style:none;}
-    .value h3{margin:0;font-size:1.05rem;}
-    .plan p{margin:0;color:var(--navy);font-weight:800;line-height:1.6;}
-    .option{margin:1rem 0 0;padding:1rem 1.1rem;background:#fff;border:1px solid var(--line);border-radius:14px;color:var(--navy);font-weight:800;text-align:center;}
-    .step span{display:block;margin-bottom:.25rem;color:var(--blue);font-weight:800;font-size:.8rem;}
-    .faq-label{margin:0;text-align:center;color:var(--blue);font-weight:800;letter-spacing:.14em;font-size:.8rem;}
-    .faq-list{display:grid;gap:.7rem;width:min(820px,100%);margin:0 auto;}
-    .faq{background:#fff;border:1px solid #e3eaf3;border-radius:14px;}
-    .faq summary{display:flex;align-items:center;gap:.65rem;min-height:62px;padding:.8rem 1rem;cursor:pointer;font-weight:700;color:var(--ink);list-style:none;}
-    .faq summary::-webkit-details-marker{display:none;}
-    .faq summary::after{content:"";margin-left:auto;width:.48rem;height:.48rem;border-right:2px solid #8ea0b8;border-bottom:2px solid #8ea0b8;transform:translateY(-2px) rotate(45deg);flex:0 0 auto;}
-    .faq[open] summary::after{transform:translateY(2px) rotate(-135deg);}
-    .q{color:var(--blue);font-weight:800;}
-    .faq p{margin:0;padding:0 1rem 1rem 2.5rem;color:var(--muted);}
-    .contact-lead{max-width:42rem;margin:-.4rem auto 1.2rem;text-align:center;color:var(--muted);}
-    .badge{display:table;margin:0 auto .7rem;padding:.28rem .85rem;border-radius:999px;background:var(--navy);color:#fff;font-size:.78rem;font-weight:800;}
-    .form-card{width:min(680px,100%);margin:0 auto;padding:1.25rem 1.2rem 1.3rem;background:#fff;border-radius:16px;border:1px solid var(--line);}
-    form{display:grid;gap:.8rem;}
-    .field{display:grid;gap:.3rem;min-width:0;}
-    .field__name{font-size:.86rem;font-weight:800;color:var(--ink);}
-    .mark{display:inline-block;margin-left:.35rem;padding:.02rem .35rem;border-radius:4px;background:#e25b78;color:#fff;font-size:.68rem;font-weight:800;vertical-align:.1em;}
-    .mark--opt{background:#9aa3b2;}
-    input,select,textarea{width:100%;min-height:46px;padding:.65rem .75rem;border:1px solid #d7e0ec;border-radius:8px;background:#fff;font:inherit;font-size:16px;color:var(--ink);}
-    textarea{min-height:7rem;resize:vertical;}
-    input:focus,select:focus,textarea:focus{outline:3px solid rgba(22,82,180,.28);border-color:var(--blue);}
-    .pair{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;}
-    button[type="submit"]{min-height:52px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:inherit;font-size:1rem;font-weight:800;cursor:pointer;}
-    button[type="submit"]:hover{background:var(--blue);}
-    button[type="submit"]:disabled{opacity:.7;cursor:wait;}
-    .note{margin:.75rem 0 0;text-align:center;color:var(--muted);font-size:.78rem;}
-    .error{margin:0;padding:.65rem .75rem;border-radius:8px;background:#fdecea;color:#7a2e24;font-weight:700;}
-    .thanks{margin:0;padding:1.3rem .3rem;text-align:center;}
-    .thanks p{margin:0 0 .3rem;color:var(--navy);font-size:1.3rem;font-weight:800;}
-    .thanks small{color:var(--muted);}
-    .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;}
-    .site-foot{background:var(--navy);color:#d7e4f7;padding:1.35rem 0 1.15rem;}
-    .site-foot__inner{width:min(1040px,calc(100% - 1.5rem));margin:0 auto;display:flex;justify-content:space-between;gap:1rem;align-items:center;}
-    .foot-brand{display:flex;align-items:center;gap:.55rem;color:#fff;text-decoration:none;}
-    .foot-brand img{width:36px;height:36px;object-fit:contain;background:#fff;border-radius:8px;}
-    .foot-brand strong{display:block;font-size:.95rem;line-height:1.25;}
-    .foot-brand small{display:block;max-width:24rem;color:#c5d4ea;font-size:.72rem;font-weight:500;line-height:1.45;}
-    .foot-nav{display:flex;flex-wrap:wrap;gap:.35rem .85rem;justify-content:flex-end;font-size:.78rem;font-weight:700;}
-    .foot-nav a{color:#fff;text-decoration:none;}
-    .copy{margin:.3rem 0 0;text-align:right;color:#b7c8e0;font-size:.72rem;}
-    @media(max-width:900px){
-      .nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;margin:0;background:#fff;border-bottom:1px solid var(--line);}
-      .site-head.is-open .nav{display:flex;}
-      .nav a{padding:.75rem 1rem;border-top:1px solid #eef2f8;}
-      .nav-cta{display:none;}
-      .menu-btn{display:inline-block;margin-left:.35rem;}
-      .head-cta{display:inline-flex;margin-left:auto;}
-      .hero__grid,.cards,.plans,.steps,.pair,.phones{grid-template-columns:1fr;}
-      .phone__screen{height:220px;}
-      .site-foot__inner{flex-direction:column;align-items:flex-start;}
-      .foot-nav,.copy{justify-content:flex-start;text-align:left;}
-    }
-    @media(min-width:901px){.head-cta{display:none;}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
   </style>
 </head>
-<body>
-  <a class="skip" href="#contact">お問い合わせへ移動</a>
-  <header class="site-head" id="site-head">
-    <div class="site-head__inner">
-      <a class="brand" href="#top">
-        <img src="images/mapping-icon.png" alt="" width="40" height="40">
-        <span>
-          <strong>Mapping</strong>
-          <small>by Create-to-one</small>
-        </span>
+<body class="antialiased selection:bg-brand selection:text-white pb-20 md:pb-0">
+
+  <!-- ==================== 1. ヘッダー ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- ブランドロゴ（Mapping公式アプリアイコン ＋ Mapping by Create-to-one） -->
+      <a href="#" class="flex items-center gap-2.5 sm:gap-3 group">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl shadow-sm border border-blue-100 overflow-hidden shrink-0 group-hover:scale-105 transition">
+          <svg class="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Mapping公式アイコン">
+            <defs>
+              <linearGradient id="mapBgHdr" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f8fafc"/>
+                <stop offset="100%" stop-color="#dbeafe"/>
+              </linearGradient>
+              <linearGradient id="pinGradHdr" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0ea5e9"/>
+                <stop offset="55%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#1d4ed8"/>
+              </linearGradient>
+            </defs>
+            <rect width="100" height="100" rx="22" fill="url(#mapBgHdr)"/>
+            <path d="M0 60 L100 40 M0 82 L100 62 M25 45 L45 100 M65 38 L85 100" stroke="#ffffff" stroke-width="5"/>
+            <path d="M8 62 L23 59 L31 82 L14 86 Z" fill="#86efac" opacity="0.7"/>
+            <path d="M42 54 L63 50 L71 73 L49 78 Z" fill="#bae6fd" opacity="0.8"/>
+            <ellipse cx="50" cy="72" rx="30" ry="11" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.6"/>
+            <ellipse cx="50" cy="72" rx="18" ry="6.5" fill="none" stroke="#0284c7" stroke-width="2.5" opacity="0.85"/>
+            <path d="M16 62 C6 50 38 30 84 26 C95 36 66 56 26 65" fill="none" stroke="#06b6d4" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="84" cy="26" r="4.5" fill="#ffffff"/>
+            <path d="M50 13 C35 13 24 24 24 39 C24 55 50 72 50 72 C50 72 76 55 76 39 C76 24 65 13 50 13 Z" fill="url(#pinGradHdr)"/>
+            <circle cx="50" cy="38" r="10.5" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div>
+          <span class="block text-base sm:text-lg font-black text-brand-dark tracking-tight leading-none">Mapping</span>
+          <span class="block text-[11px] sm:text-xs font-num font-bold text-slate-500 tracking-wide mt-1">by Create-to-one</span>
+        </div>
       </a>
-      <a class="head-cta" href="#contact">無料デモ・相談 &gt;</a>
-      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav" id="site-nav" aria-label="ページ内">
-        <a href="#worries">よくあるお悩み</a>
-        <a href="#solutions">解決できること</a>
-        <a href="#values">大切にしている3つのコト</a>
-        <a href="#plans">料金プラン</a>
-        <a href="#schedule">導入スケジュール</a>
-        <a href="#faq">Q&amp;A</a>
-        <a class="nav-cta" href="#contact">無料デモ・相談 &gt;</a>
+
+      <!-- PCナビゲーション -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-slate-700">
+        <a href="#pain" class="hover:text-brand transition py-2">よくあるお悩み</a>
+        <a href="#solution" class="hover:text-brand transition py-2">解決できること</a>
+        <a href="#commitments" class="hover:text-brand transition py-2">大切にしている3つのコト</a>
+        <a href="#pricing" class="hover:text-brand transition py-2">料金プラン</a>
+        <a href="#flow" class="hover:text-brand transition py-2">導入スケジュール</a>
+        <a href="#faq" class="hover:text-brand transition py-2">Q&amp;A</a>
       </nav>
+
+      <!-- ヘッダーCTA -->
+      <div class="flex items-center">
+        <a href="#contact" class="inline-flex items-center justify-center px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-white font-bold text-xs sm:text-sm shadow-md transition transform hover:-translate-y-0.5">
+          <span>無料デモ・相談</span>
+          <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="wrap hero__grid">
-        <div>
-          <p class="eyebrow">議員事務所・立候補予定者様へ</p>
-          <h1>
-            <span>まだ続けますか？紙の住宅地図とExcelでの管理。</span>
-            <span>政治活動と選挙実務を「1つのシステム」で完結。</span>
-          </h1>
-        </div>
-        <div class="hero__dog">
-          <img src="images/dog-mascot.png" alt="ワンちゃんのイラスト" width="280" height="420">
-        </div>
-      </div>
-      <div class="wrap">
-        <ul class="phones">
-          <li class="phone">
-            <div class="phone__bar" aria-hidden="true"></div>
-            <img class="phone__screen" src="images/mapping-demo.png" alt="Mappingの画面。件数の一覧と地図。" style="object-position:left center;" width="1024" height="649">
-          </li>
-          <li class="phone">
-            <div class="phone__bar" aria-hidden="true"></div>
-            <img class="phone__screen" src="images/mapping-demo.png" alt="Mappingの画面。地図上の拠点。" style="object-position:70% center;" width="1024" height="649">
-          </li>
-          <li class="phone">
-            <div class="phone__bar" aria-hidden="true"></div>
-            <img class="phone__screen" src="images/mapping-demo.png" alt="Mappingの画面。要対応の表示。" style="object-position:right center;" width="1024" height="649">
-          </li>
-        </ul>
-      </div>
-    </section>
+  <!-- ==================== 2. ファーストビュー（ヒーローセクション） ==================== -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-brand-bg via-white to-white pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-100">
+    <!-- 背景装飾ドットグリッド -->
+    <div class="absolute inset-0 opacity-30 pointer-events-none" style="background-image: radial-gradient(#0F3D7A 0.75px, transparent 0.75px); background-size: 24px 24px;"></div>
 
-    <section id="worries" aria-labelledby="worries-title">
-      <div class="wrap">
-        <h2 class="sec-h" id="worries-title">選挙・政治活動の現場で、こんな「お悩み」ありませんか？</h2>
-        <ul class="cards">
-          <li class="card">
-            <h3>紙の住宅地図</h3>
-            <p>書き込んだ内容が、持って帰らないと次の人へ渡りません。</p>
-          </li>
-          <li class="card">
-            <h3>Excelでの管理</h3>
-            <p>表の行と、現地の掲示板や看板の場所が別々に更新されます。</p>
-          </li>
-          <li class="card">
-            <h3>残件の確認</h3>
-            <p>「あと何件か」「どこがまだか」を、そのたびに聞き直しています。</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="solutions" aria-labelledby="solutions-title">
-      <div class="wrap">
-        <h2 class="sec-h" id="solutions-title">解決できること</h2>
-        <ul class="cards">
-          <li class="card">
-            <h3>選挙公営掲示板</h3>
-            <p>まだの場所と、完了した場所を地図で共有します。</p>
-          </li>
-          <li class="card">
-            <h3>立て看板</h3>
-            <p>置いた場所と、未設置の場所を記録します。</p>
-          </li>
-          <li class="card">
-            <h3>広報掲示板</h3>
-            <p>張替と、手を入れる場所を一覧で見ます。</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="values" aria-labelledby="values-title">
-      <div class="wrap">
-        <h2 class="sec-h" id="values-title">当社が大切にしている3つのコト</h2>
-        <ol class="values">
-          <li class="value"><h3>①1客1件、設計から運用まで誠実に伴走</h3></li>
-          <li class="value"><h3>②無理なく続けられる適正価格と地域密着対応</h3></li>
-          <li class="value"><h3>③かんたん・シンプルを追求した操作性</h3></li>
-        </ol>
-      </div>
-    </section>
-
-    <section id="plans" aria-labelledby="plans-title">
-      <div class="wrap">
-        <h2 class="sec-h" id="plans-title">料金プラン</h2>
-        <ul class="plans">
-          <li class="plan">
-            <p>プランA：システム単体プラン（初期費用 50,000円〜 / 月額費用 10,000円〜）</p>
-          </li>
-          <li class="plan">
-            <p>プランB：HP制作＋システムセット（HP制作費 150,000円〜 / Mapping初期導入費 0円 ※別途月額利用料10,000円〜）</p>
-          </li>
-        </ul>
-        <p class="option">特急スピード公開オプション（＋30,000円〜50,000円）</p>
-      </div>
-    </section>
-
-    <section id="schedule" aria-labelledby="schedule-title">
-      <div class="wrap">
-        <h2 class="sec-h" id="schedule-title">導入スケジュール</h2>
-        <ol class="steps">
-          <li class="step"><span>1</span><h3>無料デモで画面を見る</h3><p>約5分です。</p></li>
-          <li class="step"><span>2</span><h3>紙の住宅地図とExcelを確認する</h3><p>いまお手元にあるものを一緒に見ます。</p></li>
-          <li class="step"><span>3</span><h3>事務所で使い始める</h3><p>画面の見方を確認します。</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section id="faq" aria-labelledby="faq-title">
-      <div class="wrap">
-        <p class="faq-label">FAQ</p>
-        <h2 class="sec-h" id="faq-title">よくあるご質問</h2>
-        <div class="faq-list">
-          <details class="faq">
-            <summary><span class="q">Q.</span>今使っている紙の住宅地図や、整理できていないExcelも移行できますか？</summary>
-            <p>デモのときに、いまお使いの地図やExcelを一緒に見ます。件数と項目を伺ったうえで、地図と一覧に載せる形へ整えます。</p>
-          </details>
-          <details class="faq">
-            <summary><span class="q">Q.</span>登録した地図データや活動情報のセキュリティ・権限管理は安全ですか？</summary>
-            <p>データはログインした事務所の担当者だけが閲覧・更新します。通信はHTTPSです。誰がどこまで触れるかは、人数に合わせてデモのときにご説明します。</p>
-          </details>
-          <details class="faq">
-            <summary><span class="q">Q.</span>公開までの期間と、素材提出のルールについて教えてください。</summary>
-            <p>日数は、掲示板の件数と、手元のExcelや地図データの状態で変わります。デモのあと、必要な素材と目安の期間をお伝えします。</p>
-          </details>
-          <details class="faq">
-            <summary><span class="q">Q.</span>導入後の操作レクチャーやサポート体制はどうなっていますか？</summary>
-            <p>使い始めるときに、画面の見方を一緒に確認します。その後に操作で迷ったときも、Create-to-oneが窓口です。</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <p class="badge">まずは実際の画面をご覧ください</p>
-        <h2 class="sec-h" id="contact-title">無料デモ体験・お問い合わせ</h2>
-        <p class="contact-lead">「実際のスマホ画面を5分だけ見てみたい」「うちの選挙区だとどう使えるか相談したい」など、お気軽にお問い合わせください。強引な営業は一切いたしません。</p>
-        <div class="form-card">
-          <form id="mapping-form" action="https://formspree.io/f/xeagyjpq" method="POST" accept-charset="UTF-8">
-            <div class="hp" aria-hidden="true">
-              <label>会社サイト<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
-            </div>
-            <input type="hidden" name="_subject" value="Mapping特設ページからのご相談">
-            <label class="field">
-              <span class="field__name">事務所名・団体名 <span class="mark">必須</span></span>
-              <input name="office" type="text" autocomplete="organization" required maxlength="120" placeholder="例：○○○○事務所">
-            </label>
-            <label class="field">
-              <span class="field__name">ご担当者名 <span class="mark">必須</span></span>
-              <input name="name" type="text" autocomplete="name" required maxlength="80" placeholder="例：山田 太郎（秘書）">
-            </label>
-            <div class="pair">
-              <label class="field">
-                <span class="field__name">連絡先メールアドレス <span class="mark">必須</span></span>
-                <input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="120" placeholder="例：info@example.jp">
-              </label>
-              <label class="field">
-                <span class="field__name">お電話番号 <span class="mark">必須</span></span>
-                <input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30" placeholder="例：090-1234-5678">
-              </label>
-            </div>
-            <label class="field">
-              <span class="field__name">ご希望プラン選択 <span class="mark">必須</span></span>
-              <select name="plan" required>
-                <option value="まずは5分間の無料デモ画面を見たい" selected>まずは5分間の無料デモ画面を見たい</option>
-                <option value="プランA：システム単体プラン">プランA：システム単体プラン</option>
-                <option value="プランB：HP制作＋システムセット">プランB：HP制作＋システムセット</option>
-                <option value="特急スピード公開オプション">特急スピード公開オプション</option>
-              </select>
-            </label>
-            <label class="field">
-              <span class="field__name">ご相談内容 <span class="mark mark--opt">任意</span></span>
-              <textarea name="message" maxlength="2000" placeholder="例：来週の火曜か水曜の午後にデモ画面を見せてほしい、現在の掲示板数（約150ヶ所）での見積もりが知りたい など"></textarea>
-            </label>
-            <p class="error" id="form-error" hidden></p>
-            <button type="submit">無料デモ体験・相談を申し込む →</button>
-          </form>
-          <div class="thanks" id="form-thanks" hidden tabindex="-1">
-            <p>お問い合わせを受け付けました</p>
-            <small>内容を確認し、ご記載の電話番号またはメールアドレスへご連絡します。</small>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        
+        <!-- 左カラム：ターゲットバッジ・キャッチコピー・CTA -->
+        <div class="lg:col-span-6 text-center lg:text-left">
+          <!-- ターゲットバッジ（チラシ表面と完全同期） -->
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-dark text-white font-bold text-xs sm:text-sm tracking-wide shadow-sm mb-6">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            議員事務所・立候補予定者様へ
           </div>
-          <p class="note">送信内容はご相談への返信にのみ使います。<a href="https://create-to-one.com/privacy.html">プライバシーポリシー</a></p>
+
+          <!-- メインヘッドライン＆サブヘッドライン -->
+          <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-black text-slate-900 leading-[1.3] tracking-tight mb-5">
+            <span class="inline-flex items-center justify-center lg:justify-start gap-2.5 sm:gap-3.5 align-middle">
+              <span>まだ続けますか？</span>
+              <span class="inline-block w-11 h-11 sm:w-14 sm:h-14 rounded-2xl shadow-md border border-blue-100 overflow-hidden shrink-0">
+                <svg class="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="mapBgHero" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#f8fafc"/>
+                      <stop offset="100%" stop-color="#dbeafe"/>
+                    </linearGradient>
+                    <linearGradient id="pinGradHero" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#0ea5e9"/>
+                      <stop offset="55%" stop-color="#2563eb"/>
+                      <stop offset="100%" stop-color="#1d4ed8"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="100" height="100" rx="22" fill="url(#mapBgHero)"/>
+                  <path d="M0 60 L100 40 M0 82 L100 62 M25 45 L45 100 M65 38 L85 100" stroke="#ffffff" stroke-width="5"/>
+                  <path d="M8 62 L23 59 L31 82 L14 86 Z" fill="#86efac" opacity="0.7"/>
+                  <path d="M42 54 L63 50 L71 73 L49 78 Z" fill="#bae6fd" opacity="0.8"/>
+                  <ellipse cx="50" cy="72" rx="30" ry="11" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.6"/>
+                  <ellipse cx="50" cy="72" rx="18" ry="6.5" fill="none" stroke="#0284c7" stroke-width="2.5" opacity="0.85"/>
+                  <path d="M16 62 C6 50 38 30 84 26 C95 36 66 56 26 65" fill="none" stroke="#06b6d4" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle cx="84" cy="26" r="4.5" fill="#ffffff"/>
+                  <path d="M50 13 C35 13 24 24 24 39 C24 55 50 72 50 72 C50 72 76 55 76 39 C76 24 65 13 50 13 Z" fill="url(#pinGradHero)"/>
+                  <circle cx="50" cy="38" r="10.5" fill="#ffffff"/>
+                </svg>
+              </span>
+            </span><br>
+            <span class="text-brand-dark underline decoration-amber-400 decoration-4 underline-offset-8">紙の住宅地図</span>と<br class="sm:hidden">
+            <span class="text-brand-dark underline decoration-amber-400 decoration-4 underline-offset-8">Excel</span>での管理。
+          </h1>
+
+          <!-- タグライン（チラシ表面と完全同期） -->
+          <p class="text-lg sm:text-xl font-bold text-slate-700 leading-relaxed mb-8 bg-white/90 backdrop-blur-sm p-4 rounded-2xl border border-slate-200/80 shadow-sm inline-block lg:block">
+            政治活動と選挙実務を<span class="text-brand font-black text-xl sm:text-2xl mx-1">「1つのシステム」</span>で完結。
+          </p>
+
+          <!-- CTAボタン群 -->
+          <div class="flex flex-col sm:flex-row gap-3.5 justify-center lg:justify-start">
+            <a href="#contact" class="inline-flex items-center justify-center px-6 py-4 rounded-2xl bg-brand-accent hover:bg-brand-accentHover text-white font-black text-base shadow-lg shadow-orange-500/25 transition transform hover:-translate-y-0.5">
+              <span>5分でわかる無料デモ・相談</span>
+              <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+            <a href="#pricing" class="inline-flex items-center justify-center px-6 py-4 rounded-2xl bg-white hover:bg-slate-50 text-brand-dark border-2 border-brand-dark font-bold text-base transition">
+              料金プランを見る
+            </a>
+          </div>
+          <p class="text-xs text-slate-500 mt-3 font-medium">※強引な営業は一切いたしません。実際のスマホ画面をご覧いただけます。</p>
+        </div>
+
+        <!-- 右カラム：スマホ実機モックアップ2台（チラシ表面デザイン再現） -->
+        <div class="lg:col-span-6 flex justify-center items-center gap-3 sm:gap-6 pt-4 lg:pt-0">
+          
+          <!-- 左スマホ：地図画面（検索バー・色分けピン・下部ナビ） -->
+          <div class="w-[175px] sm:w-[235px] bg-slate-900 rounded-[2.2rem] p-2.5 sm:p-3 phone-shadow transform -rotate-1 hover:rotate-0 transition duration-300">
+            <div class="bg-white rounded-[1.7rem] overflow-hidden h-[355px] sm:h-[455px] flex flex-col relative">
+              <!-- ノッチ -->
+              <div class="w-20 h-3.5 bg-slate-900 rounded-b-xl mx-auto"></div>
+              <!-- アプリヘッダー -->
+              <div class="px-2.5 py-2 bg-brand-dark text-white flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-4 h-4 sm:w-5 sm:h-5 rounded-md bg-white overflow-hidden inline-block shrink-0">
+                    <svg class="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                      <rect width="100" height="100" rx="20" fill="#e0f2fe"/>
+                      <ellipse cx="50" cy="72" rx="28" ry="10" fill="none" stroke="#0284c7" stroke-width="4"/>
+                      <path d="M16 62 C6 50 38 30 84 26" fill="none" stroke="#06b6d4" stroke-width="5" stroke-linecap="round"/>
+                      <path d="M50 13 C35 13 24 24 24 39 C24 55 50 72 50 72 C50 72 76 55 76 39 C76 24 65 13 50 13 Z" fill="#2563eb"/>
+                      <circle cx="50" cy="38" r="10.5" fill="#ffffff"/>
+                    </svg>
+                  </span>
+                  <span class="font-num font-extrabold text-xs sm:text-sm tracking-tight">Mapping</span>
+                </div>
+                <span class="text-[9px] sm:text-[10px] bg-white/20 px-1.5 py-0.5 rounded font-bold">第1選挙区</span>
+              </div>
+              <!-- 検索バー -->
+              <div class="px-2 py-1.5 bg-slate-100 border-b border-slate-200">
+                <div class="bg-white rounded-lg border border-slate-200 px-2 py-1 flex items-center gap-1.5 text-[9px] text-slate-400">
+                  <svg class="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                  <span class="truncate">掲示板番号・住所を検索...</span>
+                </div>
+              </div>
+              <!-- ステータスフィルター -->
+              <div class="px-2 py-1 bg-slate-50 border-b border-slate-200 flex gap-1 text-[9px] font-bold">
+                <span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white">貼付済 142</span>
+                <span class="px-1.5 py-0.5 rounded bg-rose-500 text-white">未貼付 18</span>
+              </div>
+              <!-- マップエリア -->
+              <div class="relative flex-1 bg-[#e9f0e6] overflow-hidden">
+                <svg class="w-full h-full" viewBox="0 0 240 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- エリアポリゴン色分け -->
+                  <path d="M20 40 L110 30 L130 120 L40 140 Z" fill="#93c5fd" fill-opacity="0.45" stroke="#2563eb" stroke-width="1.5"/>
+                  <path d="M110 30 L210 50 L200 150 L130 120 Z" fill="#86efac" fill-opacity="0.45" stroke="#16a34a" stroke-width="1.5"/>
+                  <path d="M40 140 L130 120 L150 240 L30 230 Z" fill="#fde047" fill-opacity="0.45" stroke="#ca8a04" stroke-width="1.5"/>
+                  <!-- 道路ライン -->
+                  <path d="M0 90 Q120 110 240 80" stroke="#ffffff" stroke-width="5"/>
+                  <path d="M90 0 Q100 160 120 320" stroke="#ffffff" stroke-width="6"/>
+                  <path d="M0 200 L240 180" stroke="#ffffff" stroke-width="4"/>
+                  <!-- 川 -->
+                  <path d="M180 0 Q160 150 210 320" stroke="#60a5fa" stroke-width="8" stroke-opacity="0.6"/>
+                  <!-- ピン：完了（青・緑） -->
+                  <circle cx="65" cy="75" r="7" fill="#16a34a" stroke="#fff" stroke-width="2"/>
+                  <circle cx="95" cy="100" r="7" fill="#16a34a" stroke="#fff" stroke-width="2"/>
+                  <circle cx="155" cy="80" r="7" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+                  <circle cx="170" cy="120" r="7" fill="#16a34a" stroke="#fff" stroke-width="2"/>
+                  <circle cx="75" cy="180" r="7" fill="#16a34a" stroke="#fff" stroke-width="2"/>
+                  <!-- ピン：未完了（赤） -->
+                  <circle cx="120" cy="165" r="8" fill="#ef4444" stroke="#fff" stroke-width="2"/>
+                  <circle cx="135" cy="210" r="8" fill="#ef4444" stroke="#fff" stroke-width="2"/>
+                </svg>
+
+                <!-- 吹き出しカード -->
+                <div class="absolute bottom-2.5 left-2 right-2 bg-white/95 backdrop-blur rounded-xl p-2 shadow-md border border-slate-200">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-black text-slate-800">掲示板 No.24（中央公園前）</span>
+                    <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">完了</span>
+                  </div>
+                  <p class="text-[9px] text-slate-500 mt-0.5">担当：佐藤 ／ 10:42 写真報告済</p>
+                </div>
+              </div>
+              <!-- 下部ナビゲーション -->
+              <div class="h-10 bg-white border-t border-slate-200 flex items-center justify-around text-[9px] font-bold text-slate-500">
+                <span class="text-brand-dark font-black">マップ</span>
+                <span>一覧</span>
+                <span>報告</span>
+                <span>設定</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右スマホ：ログイン画面 -->
+          <div class="w-[175px] sm:w-[235px] bg-slate-900 rounded-[2.2rem] p-2.5 sm:p-3 phone-shadow transform rotate-1 hover:rotate-0 transition duration-300 mt-6 sm:mt-10">
+            <div class="bg-gradient-to-b from-[#dbeafe] via-[#eff6ff] to-white rounded-[1.7rem] overflow-hidden h-[355px] sm:h-[455px] flex flex-col justify-between p-3 sm:p-4 relative">
+              <!-- ノッチ -->
+              <div class="w-20 h-3.5 bg-slate-900 rounded-b-xl mx-auto -mt-3 sm:-mt-4"></div>
+              
+              <div class="my-auto text-center">
+                <!-- 公式アプリアイコン -->
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden mx-auto shadow-md border border-white mb-2">
+                  <svg class="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="mapBgPhone" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#f8fafc"/>
+                        <stop offset="100%" stop-color="#dbeafe"/>
+                      </linearGradient>
+                      <linearGradient id="pinGradPhone" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#0ea5e9"/>
+                        <stop offset="55%" stop-color="#2563eb"/>
+                        <stop offset="100%" stop-color="#1d4ed8"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="100" height="100" rx="22" fill="url(#mapBgPhone)"/>
+                    <path d="M0 60 L100 40 M0 82 L100 62 M25 45 L45 100 M65 38 L85 100" stroke="#ffffff" stroke-width="5"/>
+                    <path d="M8 62 L23 59 L31 82 L14 86 Z" fill="#86efac" opacity="0.7"/>
+                    <path d="M42 54 L63 50 L71 73 L49 78 Z" fill="#bae6fd" opacity="0.8"/>
+                    <ellipse cx="50" cy="72" rx="30" ry="11" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.6"/>
+                    <ellipse cx="50" cy="72" rx="18" ry="6.5" fill="none" stroke="#0284c7" stroke-width="2.5" opacity="0.85"/>
+                    <path d="M16 62 C6 50 38 30 84 26 C95 36 66 56 26 65" fill="none" stroke="#06b6d4" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle cx="84" cy="26" r="4.5" fill="#ffffff"/>
+                    <path d="M50 13 C35 13 24 24 24 39 C24 55 50 72 50 72 C50 72 76 55 76 39 C76 24 65 13 50 13 Z" fill="url(#pinGradPhone)"/>
+                    <circle cx="50" cy="38" r="10.5" fill="#ffffff"/>
+                  </svg>
+                </div>
+                <div class="font-num font-black text-lg sm:text-2xl text-brand-dark tracking-tight">Mapping</div>
+                <p class="text-[9px] sm:text-[11px] font-bold text-slate-600 mt-1 mb-4">現場の「いま」を、地図で共有。</p>
+
+                <!-- ログインフォームモック -->
+                <div class="space-y-2.5 text-left bg-white/90 p-3 rounded-2xl shadow-sm border border-blue-100">
+                  <div>
+                    <label class="block text-[9px] font-bold text-slate-500 mb-0.5">メールアドレス</label>
+                    <div class="h-7 sm:h-8 rounded-lg bg-slate-100 border border-slate-200 px-2 flex items-center text-[10px] text-slate-600 font-num">
+                      office@example.jp
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-[9px] font-bold text-slate-500 mb-0.5">パスワード</label>
+                    <div class="h-7 sm:h-8 rounded-lg bg-slate-100 border border-slate-200 px-2 flex items-center justify-between text-[10px] text-slate-600">
+                      <span>••••••••••••</span>
+                      <span class="text-[9px] text-brand font-bold">2段階認証</span>
+                    </div>
+                  </div>
+                  <div class="pt-1">
+                    <div class="w-full py-2 rounded-lg bg-brand-dark text-white text-center font-bold text-[10px] sm:text-xs shadow">
+                      ログイン
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="text-center text-[8px] sm:text-[9px] text-slate-400 font-medium">
+                SSL暗号化通信・権限管理対応<br>Create-to-one
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <footer class="site-foot">
-    <div class="site-foot__inner">
-      <a class="foot-brand" href="https://create-to-one.com/">
-        <img src="images/mapping-icon.png" alt="" width="36" height="36">
-        <span>
-          <strong>Mapping by Create-to-one</strong>
-          <small>政治活動支援システム『Mapping』開発・運営／議員・立候補予定者向けホームページ制作</small>
+  <!-- ==================== 3. 課題提起（お悩み）＆ 4. 解決策・3ステップ ==================== -->
+  <section id="pain" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- お悩みセクション見出し（自然な改行位置に調整済み） -->
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-brand font-extrabold text-xs sm:text-sm tracking-widest uppercase">PAIN POINTS</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 mt-2 leading-snug">
+          選挙・政治活動の現場で、<br class="hidden sm:inline">こんな「お悩み」ありませんか？
+        </h2>
+      </div>
+
+      <!-- お悩みボックス（3つのアナログ課題） -->
+      <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-10">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 font-black text-lg">!</div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-base mb-1.5">紙の住宅地図がボロボロ・重い</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">マーカーでの色塗りや付箋が剥がれ、最新の貼付状況がどれか分からなくなる。現場への持ち運びも大変。</p>
+            </div>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 font-black text-lg">!</div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-base mb-1.5">Excelのバージョン違い・更新漏れ</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">複数人でExcelを編集するうちに「どれが最新ファイルか分からない」状態になり、転記・集計に追われる。</p>
+            </div>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 font-black text-lg">!</div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-base mb-1.5">現場からの報告が遅く・重複訪問が発生</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">電話やLINEでの個別連絡では全体像が見えず、貼り漏れや同じ場所への重複訪問ロスが起きてしまう。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 矢印トランジション -->
+        <div id="solution" class="flex flex-col items-center justify-center my-10 scroll-mt-24">
+          <div class="w-12 h-12 rounded-full bg-brand-dark text-white flex items-center justify-center shadow-md">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+          </div>
+          <span class="mt-3 text-xs font-extrabold text-brand tracking-widest uppercase">SOLUTION</span>
+          <h3 class="mt-1 text-xl sm:text-2xl font-black text-brand-dark text-center">
+            『Mapping』なら、3つのステップで現場の課題をすべて解決！
+          </h3>
+        </div>
+
+        <!-- 解決策（3ステップ） -->
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white p-7 rounded-2xl border-2 border-brand/20 shadow-md relative overflow-hidden">
+            <span class="inline-block px-3 py-1 rounded-lg bg-brand-light text-brand-dark font-num font-extrabold text-xs mb-3">STEP 01</span>
+            <h4 class="text-lg font-black text-slate-900 mb-2">地図上でポスター掲示板・配布エリアを一元管理</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              公営掲示板の位置、連絡所看板、ポスティング対象エリアをデジタル地図上に集約。未対応・完了が色分けでひと目で分かります。
+            </p>
+          </div>
+          <div class="bg-white p-7 rounded-2xl border-2 border-brand/20 shadow-md relative overflow-hidden">
+            <span class="inline-block px-3 py-1 rounded-lg bg-brand-light text-brand-dark font-num font-extrabold text-xs mb-3">STEP 02</span>
+            <h4 class="text-lg font-black text-slate-900 mb-2">スマホからワンタップで貼付状況・活動記録を報告</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              現場スタッフがスマホ画面のピンをタップするだけでステータス更新・写真添付が完了。直感操作で誰でも迷わず使えます。
+            </p>
+          </div>
+          <div class="bg-white p-7 rounded-2xl border-2 border-brand/20 shadow-md relative overflow-hidden">
+            <span class="inline-block px-3 py-1 rounded-lg bg-brand-light text-brand-dark font-num font-extrabold text-xs mb-3">STEP 03</span>
+            <h4 class="text-lg font-black text-slate-900 mb-2">事務所PCとリアルタイム共有で集計作業ゼロへ</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              現場の報告は即座に事務所のパソコンへ反映。Excelへの転記作業や確認の電話連絡がなくなり、本来の選挙実務に集中できます。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. 当社が大切にしている3つのコト（チラシ裏面完全同期） ==================== -->
+  <section id="commitments" class="py-16 sm:py-24 bg-brand-bg border-y border-slate-200/70">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- セクション見出し＋チラシ裏面のモフモフ垂れ耳ワンちゃんイラスト＆肉球「3つ」バッジ -->
+      <div class="flex flex-col md:flex-row items-center justify-center gap-6 mb-14 text-center md:text-left">
+        <div>
+          <span class="text-brand font-extrabold text-xs sm:text-sm tracking-widest uppercase">OUR COMMITMENTS</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-1.5 leading-tight">
+            当社が大切にしている<br class="sm:hidden"><span class="text-brand">3つのコト</span>
+          </h2>
+        </div>
+
+        <!-- ご指定のワンちゃんイラスト（右前足肉球見せ・チャコールグレーの口周り・左前足＆しっぽ・「🐾3つ🐾」横長ベージュプレート） -->
+        <div class="shrink-0 bg-white px-4 py-3 rounded-3xl shadow-md border border-blue-100 flex items-center gap-3.5">
+          <svg class="w-24 h-24 sm:w-28 sm:h-28 shrink-0" viewBox="0 0 140 135" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="マスコット犬イラスト">
+            <defs>
+              <!-- クリームホワイト毛並みグラデーション -->
+              <radialGradient id="furCream" cx="50%" cy="42%" r="55%">
+                <stop offset="0%" stop-color="#fffef9"/>
+                <stop offset="72%" stop-color="#f3ead8"/>
+                <stop offset="100%" stop-color="#d8cbb8"/>
+              </radialGradient>
+              <!-- 垂れ耳グラデーション -->
+              <linearGradient id="earShading" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f5ede0"/>
+                <stop offset="70%" stop-color="#e5d7c1"/>
+                <stop offset="100%" stop-color="#c4b299"/>
+              </linearGradient>
+              <!-- 口周り・アゴヒゲのチャコールグレー -->
+              <radialGradient id="muzzleGray" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#4b4644"/>
+                <stop offset="75%" stop-color="#6b6460"/>
+                <stop offset="100%" stop-color="#8c837e"/>
+              </radialGradient>
+              <!-- 横長プレートのベージュグラデーション -->
+              <linearGradient id="badgeBeige" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f8e6ce"/>
+                <stop offset="55%" stop-color="#efd4b2"/>
+                <stop offset="100%" stop-color="#dfc098"/>
+              </linearGradient>
+            </defs>
+
+            <!-- 背景の淡いブルー円 -->
+            <circle cx="70" cy="68" r="58" fill="#eff6ff"/>
+
+            <!-- 右下からちょこんと覗くモフモフしっぽ -->
+            <path d="M113 94 C121 91 125 82 126 74 C127 72 130 73 131 77 C133 85 130 96 121 100 C116 102 112 99 113 94 Z" fill="url(#furCream)" stroke="#231916" stroke-width="2.3" stroke-linejoin="round"/>
+
+            <!-- 右前足（向かって左側に挙手＆ネイビー肉球見せ） -->
+            <g>
+              <path d="M40 86 C30 85 21 79 16 71 C13 66 15 60 20 58 C25 56 31 59 35 64 C39 69 44 74 50 77 Z" fill="url(#furCream)" stroke="#231916" stroke-width="2.4" stroke-linejoin="round"/>
+              <!-- 肉球（ダークネイビーブルー） -->
+              <g fill="#1e3a6e">
+                <ellipse cx="25" cy="67" rx="4.2" ry="3.3" transform="rotate(-25 25 67)"/>
+                <circle cx="19.5" cy="63" r="1.6"/>
+                <circle cx="23.5" cy="60.5" r="1.7"/>
+                <circle cx="27.8" cy="61.5" r="1.6"/>
+              </g>
+            </g>
+
+            <!-- 体（首元〜胸元） -->
+            <path d="M42 74 C40 84 44 92 55 92 L95 92 C106 92 110 83 106 74 Z" fill="url(#furCream)" stroke="#231916" stroke-width="2.3"/>
+
+            <!-- 左の垂れ耳（向かって左） -->
+            <path d="M35 28 C23 30 14 42 13 54 C13 60 17 65 22 65 C25 65 27 63 29 66 C32 68 36 66 37 60 L39 40 Z" fill="url(#earShading)" stroke="#231916" stroke-width="2.4" stroke-linejoin="round"/>
+
+            <!-- 右の垂れ耳（向かって右） -->
+            <path d="M103 28 C115 30 124 42 125 54 C125 60 121 65 116 65 C113 65 111 63 109 66 C106 68 102 66 101 60 L99 40 Z" fill="url(#earShading)" stroke="#231916" stroke-width="2.4" stroke-linejoin="round"/>
+
+            <!-- 顔のベース（モフモフ輪郭） -->
+            <path d="M38 25 C43 17 53 15 61 17 C65 13 73 13 77 17 C85 15 95 17 100 25 C106 32 108 43 105 53 C107 60 102 69 93 74 C82 80 56 80 45 74 C36 69 31 60 33 53 C30 43 32 32 38 25 Z" fill="url(#furCream)" stroke="#231916" stroke-width="2.5" stroke-linejoin="round"/>
+
+            <!-- 頭頂部のふんわり毛束タッチ -->
+            <path d="M48 18 L52 14 L56 17 M66 15 L69 11 L73 15 M82 17 L86 14 L89 18" stroke="#231916" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- 目の周りの柔らかい影 -->
+            <ellipse cx="52" cy="43" rx="9" ry="7" fill="#d6c8b6" opacity="0.55"/>
+            <ellipse cx="86" cy="43" rx="9" ry="7" fill="#d6c8b6" opacity="0.55"/>
+
+            <!-- 優しい垂れ眉 -->
+            <path d="M46 34 Q52 31 58 34" stroke="#574d46" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M92 34 Q86 31 80 34" stroke="#574d46" stroke-width="1.8" stroke-linecap="round"/>
+
+            <!-- 大きく丸い艶やかな黒い瞳（ソフトな白・ラベンダーハイライト） -->
+            <circle cx="52" cy="43" r="6.2" fill="#181312"/>
+            <circle cx="50" cy="41" r="2.2" fill="#f5f3ff"/>
+            <circle cx="54" cy="45" r="1.1" fill="#ddd6fe" opacity="0.85"/>
+
+            <circle cx="86" cy="43" r="6.2" fill="#181312"/>
+            <circle cx="84" cy="41" r="2.2" fill="#f5f3ff"/>
+            <circle cx="88" cy="45" r="1.1" fill="#ddd6fe" opacity="0.85"/>
+
+            <!-- 口周り・アゴヒゲのチャコールグレー模様（シーズー・マルチーズ風） -->
+            <path d="M51 54 C52 48 61 46 69 46 C77 46 86 48 87 54 C89 60 85 68 79 72 C75 75 72 74 69 76 C66 74 63 75 59 72 C53 68 49 60 51 54 Z" fill="url(#muzzleGray)"/>
+
+            <!-- マズル左側の白い毛並みパッチ（画像の特徴的な白いハイライト） -->
+            <path d="M49 55 C49 49 56 47 62 49 C64 52 62 58 56 60 C51 61 48 58 49 55 Z" fill="#fffef9"/>
+
+            <!-- アゴヒゲの毛並み線＆輪郭 -->
+            <path d="M56 64 C57 70 62 74 69 76 C76 74 81 70 82 64" stroke="#231916" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+            <path d="M63 66 L62 72 M69 67 L69 74 M75 66 L76 72" stroke="#2b2625" stroke-width="1.4" stroke-linecap="round"/>
+
+            <!-- 黒いお鼻＆ツヤ -->
+            <ellipse cx="69" cy="50" rx="5.6" ry="4" fill="#1c1615"/>
+            <ellipse cx="67.5" cy="48.8" rx="2" ry="1.1" fill="#e2e8f0" opacity="0.65"/>
+
+            <!-- 口元のライン -->
+            <path d="M55 59 Q62 55 69 57 Q76 55 83 59" stroke="#1c1615" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+
+            <!-- 横長の角丸ピル型ベージュプレート「🐾 3つ 🐾」 -->
+            <g transform="translate(12, 84)">
+              <rect x="0" y="0" width="112" height="44" rx="21" fill="url(#badgeBeige)" stroke="#231916" stroke-width="2.5"/>
+              <rect x="2.5" y="2.5" width="107" height="39" rx="18.5" fill="none" stroke="#fff7ed" stroke-width="1.3" opacity="0.8"/>
+
+              <!-- 左の肉球マーク（ダークネイビーブルー） -->
+              <g fill="#1a4388">
+                <ellipse cx="20" cy="26" rx="4.6" ry="3.7"/>
+                <circle cx="14.5" cy="20" r="1.9"/>
+                <circle cx="19.8" cy="18.2" r="2"/>
+                <circle cx="25" cy="20" r="1.9"/>
+              </g>
+
+              <!-- 中央の太字「3つ」（ダークネイビーブルー） -->
+              <text x="56" y="31" text-anchor="middle" font-size="24" font-weight="900" fill="#1a4388" letter-spacing="-0.5">3つ</text>
+
+              <!-- 右の肉球マーク（ダークネイビーブルー） -->
+              <g fill="#1a4388">
+                <ellipse cx="92" cy="26" rx="4.6" ry="3.7"/>
+                <circle cx="86.5" cy="20" r="1.9"/>
+                <circle cx="91.8" cy="18.2" r="2"/>
+                <circle cx="97" cy="20" r="1.9"/>
+              </g>
+            </g>
+
+            <!-- プレートの上端にちょこんと乗せた左前足（向かって右側） -->
+            <g>
+              <path d="M84 82 C83 76 90 73 97 75 C103 77 105 83 101 87 C96 90 86 89 84 82 Z" fill="url(#furCream)" stroke="#231916" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M90 82 L90 87 M96 82 L96 87" stroke="#231916" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <div class="pr-1 text-left">
+            <span class="block text-[11px] font-bold text-brand">Create-to-oneのお約束</span>
+            <span class="block text-xs sm:text-sm font-black text-slate-800 mt-0.5 leading-snug">初めてでも安心して<br>お任せください！</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3つのコト リスト（チラシ裏面と完全一致） -->
+      <div class="space-y-5">
+        <!-- その1 -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-7">
+          <div class="px-5 py-3 rounded-2xl bg-brand-dark text-white font-black text-base sm:text-lg shrink-0 shadow-sm">
+            その1
+          </div>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-900 mb-2">1客1件、設計から運用まで誠実に伴走</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              システムを渡して終わりではありません。各選挙区や事務所の体制に合わせて項目を設計し、初期データ登録から運用開始後のフォローまで、1件ずつ責任を持って誠実に伴走します。
+            </p>
+          </div>
+        </div>
+
+        <!-- その2 -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-7">
+          <div class="px-5 py-3 rounded-2xl bg-brand-dark text-white font-black text-base sm:text-lg shrink-0 shadow-sm">
+            その2
+          </div>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-900 mb-2">無理なく続けられる適正価格と地域密着対応</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              選挙期間中だけでなく、日常の政治活動でも無理なく継続できる料金体系を実現。地域の事情に寄り添い、急なご要望やご相談にもスピーディに対応いたします。
+            </p>
+          </div>
+        </div>
+
+        <!-- その3 -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-7">
+          <div class="px-5 py-3 rounded-2xl bg-brand-dark text-white font-black text-base sm:text-lg shrink-0 shadow-sm">
+            その3
+          </div>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-900 mb-2">かんたん・シンプルを追求した操作性</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              幅広い年代のボランティアスタッフや秘書の方でも迷わず使えるよう、余計な機能を削ぎ落とした直感的な画面設計。マニュアルいらずで現場がすぐに動き出せます。
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 6. 選べる2つのシンプル料金プラン ==================== -->
+  <section id="pricing" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-brand font-extrabold text-xs sm:text-sm tracking-widest uppercase">PRICING PLANS</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">
+          選べる2つのシンプル料金プラン
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-3">
+          すでにホームページをお持ちの事務所様も、これから一式立ち上げる立候補予定者様も、状況に合わせてお選びいただけます。
+        </p>
+      </div>
+
+      <!-- プランA・プランB 比較カード -->
+      <div class="grid md:grid-cols-2 gap-8 items-stretch mb-8">
+        
+        <!-- プランA：システム単体プラン -->
+        <div class="bg-white rounded-3xl border-2 border-slate-200 p-7 sm:p-9 flex flex-col justify-between shadow-sm hover:border-brand/50 transition">
+          <div>
+            <div class="inline-block px-3.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-extrabold text-xs mb-3">
+              すでにHPをお持ちの方向け
+            </div>
+            <h3 class="text-xl sm:text-2xl font-black text-brand-dark pb-4 border-b border-slate-200">
+              プランA：システム単体プラン
+            </h3>
+
+            <!-- 価格表示 -->
+            <div class="my-6 bg-brand-bg rounded-2xl p-5 space-y-3">
+              <div class="flex items-baseline justify-between">
+                <span class="text-sm font-bold text-slate-700">初期費用</span>
+                <div>
+                  <span class="font-num text-3xl sm:text-4xl font-black text-slate-900">50,000</span>
+                  <span class="text-base font-bold text-slate-800">円〜</span>
+                </div>
+              </div>
+              <div class="border-t border-slate-200/80 pt-3 flex items-baseline justify-between">
+                <span class="text-sm font-bold text-slate-700">月額</span>
+                <div>
+                  <span class="font-num text-2xl sm:text-3xl font-black text-brand">10,000</span>
+                  <span class="text-base font-bold text-slate-800">円〜</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 含まれる内容 -->
+            <ul class="space-y-3 text-sm sm:text-base text-slate-700 mb-8">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-brand shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <span>専用『Mapping』環境の構築・初期設定</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-brand shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <span>既存データ（紙地図・Excel）の初期移行代行</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-brand shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <span>スタッフ用アカウント発行（セキュリティ対応）</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-brand shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <span>導入時の操作レクチャー＆運用伴走サポート</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="#contact" onclick="selectPlan('プランA：システム単体プラン')" class="w-full py-3.5 rounded-xl bg-brand-dark hover:bg-brand text-white font-bold text-center text-sm sm:text-base transition shadow">
+            プランAについて相談する
+          </a>
+        </div>
+
+        <!-- プランB：HP制作＋システムセット -->
+        <div class="bg-white rounded-3xl border-2 border-brand p-7 sm:p-9 flex flex-col justify-between shadow-xl relative">
+          <!-- おすすめバッジ -->
+          <div class="absolute -top-4 right-6 px-4 py-1.5 rounded-full bg-brand-accent text-white font-black text-xs sm:text-sm shadow-md">
+            初期導入費 0円特典！
+          </div>
+
+          <div>
+            <div class="inline-block px-3.5 py-1 rounded-lg bg-brand-light text-brand-dark font-extrabold text-xs mb-3">
+              新規立候補・HPリニューアルに最適
+            </div>
+            <h3 class="text-xl sm:text-2xl font-black text-brand-dark pb-4 border-b border-slate-200">
+              プランB：HP制作＋システムセット
+            </h3>
+
+            <!-- 価格表示 -->
+            <div class="my-6 bg-brand-light/60 border border-blue-200 rounded-2xl p-5 space-y-3">
+              <div class="flex items-baseline justify-between">
+                <span class="text-sm font-bold text-slate-700">HP制作費</span>
+                <div>
+                  <span class="font-num text-3xl sm:text-4xl font-black text-slate-900">150,000</span>
+                  <span class="text-base font-bold text-slate-800">円〜</span>
+                </div>
+              </div>
+              <div class="border-t border-blue-200/80 pt-3 flex items-baseline justify-between">
+                <span class="text-sm font-bold text-slate-700">Mapping初期導入費</span>
+                <div>
+                  <span class="font-num text-3xl sm:text-4xl font-black text-brand-accent">0</span>
+                  <span class="text-base font-bold text-slate-800">円</span>
+                </div>
+              </div>
+              <p class="text-xs text-slate-600 font-bold text-right">
+                ※別途月額利用料が必要です（10,000円〜）
+              </p>
+            </div>
+
+            <!-- 含まれる内容 -->
+            <ul class="space-y-3 text-sm sm:text-base text-slate-700 mb-8">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-brand-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <span class="font-bold text-slate-900">プランAの全機能（初期導入費50,000円〜が無料）</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-brand-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <span>政治家・候補者向け公式ホームページ制作（スマホ最適化）</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-brand-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <span>プロフィール・政策紹介・活動報告・SNS連携実装</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-brand-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                <span>『Mapping』先行納品対応（HP制作中も現場システムを即稼働）</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="#contact" onclick="selectPlan('プランB：HP制作＋システムセット')" class="w-full py-3.5 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-white font-black text-center text-sm sm:text-base transition shadow-md">
+            プランBについて相談する
+          </a>
+        </div>
+
+      </div>
+
+      <!-- 特急スピード公開オプションバナー -->
+      <div class="bg-gradient-to-r from-brand-light via-blue-50 to-brand-light border-2 border-brand/30 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-4 text-center md:text-left flex-col sm:flex-row">
+          <div class="w-14 h-14 rounded-2xl bg-brand-dark text-white flex items-center justify-center shrink-0 shadow">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <div class="inline-block px-2.5 py-0.5 rounded bg-brand-dark text-white text-xs font-bold mb-1">お急ぎの事務所様へ</div>
+            <h4 class="text-lg sm:text-xl font-black text-slate-900">特急スピード公開オプション</h4>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              「告示日が迫っている」「急に立候補が決まった」という場合も優先枠で最短スピード構築・公開に対応します。
+            </p>
+          </div>
+        </div>
+        <div class="text-center md:text-right shrink-0 bg-white px-6 py-3.5 rounded-2xl border border-blue-200 shadow-xs">
+          <span class="block text-xs font-bold text-slate-500">追加オプション料金</span>
+          <span class="font-num text-2xl sm:text-3xl font-black text-brand-dark">+30,000</span>
+          <span class="text-sm font-bold text-slate-800">円〜</span>
+          <span class="font-num text-2xl sm:text-3xl font-black text-brand-dark">50,000</span>
+          <span class="text-sm font-bold text-slate-800">円</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. 導入スケジュール・流れ ==================== -->
+  <section id="flow" class="py-16 sm:py-24 bg-brand-bg border-t border-slate-200/70">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-brand font-extrabold text-xs sm:text-sm tracking-widest uppercase">ONBOARDING SCHEDULE</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">
+          導入スケジュール・運用開始までの流れ
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-3">
+          お忙しい事務所様の手間を最小限にするため、面倒な初期データ入力や設定はすべて当社で代行いたします。
+        </p>
+      </div>
+
+      <!-- 4ステップ -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <span class="inline-block px-3 py-1 rounded-lg bg-brand-dark text-white font-num font-bold text-xs mb-3">FLOW 01</span>
+          <h3 class="text-lg font-black text-slate-900 mb-2">お申し込み・ヒアリング</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            対象エリアや管理項目を確認。今お使いの紙地図やExcelデータ、HP用のお写真・プロフィールメモなどをご共有いただきます。
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <span class="inline-block px-3 py-1 rounded-lg bg-brand-dark text-white font-num font-bold text-xs mb-3">FLOW 02</span>
+          <h3 class="text-lg font-black text-slate-900 mb-2">環境構築・データ移行代行</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            お預かりしたデータをもとに、当社で専用マップの作成・ピン立て登録を実施。プランBの場合はHPデザイン制作も同時進行します。
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <span class="inline-block px-3 py-1 rounded-lg bg-brand-dark text-white font-num font-bold text-xs mb-3">FLOW 03</span>
+          <h3 class="text-lg font-black text-slate-900 mb-2">アカウント発行・操作説明</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            ログインIDを発行し、事務所スタッフ様向けに30分〜1時間程度の丁寧な操作レクチャー（対面またはオンライン）を行います。
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border-2 border-brand shadow-sm">
+          <span class="inline-block px-3 py-1 rounded-lg bg-brand-accent text-white font-num font-bold text-xs mb-3">FLOW 04</span>
+          <h3 class="text-lg font-black text-slate-900 mb-2">本番運用スタート！</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            現場での運用開始！公開後もチャットでの質問対応や運用改善など、1客1件で誠実に伴走サポートいたします。
+          </p>
+        </div>
+      </div>
+
+      <!-- スケジュール目安＆素材提出起算・仮素材先行納品ルール -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <h4 class="text-base sm:text-lg font-black text-brand-dark mb-4 flex items-center gap-2">
+          <svg class="w-5 h-5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span>納品・公開までのスケジュール目安とスムーズな進行ルール</span>
+        </h4>
+        <div class="grid md:grid-cols-2 gap-4 text-sm mb-5">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <span class="font-bold text-brand-dark block mb-1">■ プランA：システム単体プラン</span>
+            <p class="text-slate-700">必要データご提出後、<strong class="text-slate-900">約1週間〜10日</strong>で運用開始（特急オプション利用時は最短2〜3営業日）。</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <span class="font-bold text-brand-dark block mb-1">■ プランB：HP制作＋システムセット</span>
+            <p class="text-slate-700">素材一式ご提出後、<strong class="text-slate-900">約3週間〜1ヶ月</strong>でHP公開（『Mapping』は第1週目に先行納品してすぐにお使いいただけます）。</p>
+          </div>
+        </div>
+        <div class="bg-amber-50/80 border border-amber-200/80 rounded-2xl p-4 text-xs sm:text-sm text-slate-700 space-y-1.5 leading-relaxed">
+          <p class="font-bold text-slate-900">【進行スケジュールに関するご案内】</p>
+          <p>・制作および初期構築期間は、お申し込み日ではなく<strong>「必要素材・データ一式のご提出完了日」を起算日</strong>として算出いたします。</p>
+          <p>・お申し込み時に設定する提出期限までに写真や原稿が揃わない場合でも、<strong>仮素材（ダミーデータ）での先行納品対応</strong>により、システムをいち早く稼働させることが可能です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. よくある質問（Q&Aアコーディオン） ==================== -->
+  <section id="faq" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-brand font-extrabold text-xs sm:text-sm tracking-widest uppercase">FAQ</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">
+          よくあるご質問
+        </h2>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Q1 -->
+        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-white">
+          <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-slate-900 hover:bg-slate-50 transition">
+            <span class="flex items-center gap-3 text-base sm:text-lg">
+              <span class="text-brand font-num font-black text-xl">Q.</span>
+              <span>今使っている紙の住宅地図や、整理できていないExcelも移行できますか？</span>
+            </span>
+            <svg class="faq-icon w-5 h-5 text-slate-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer px-6">
+            <div class="pb-5 pt-1 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100">
+              はい、そのままお渡しいただいて大丈夫です。きれいなデータに作り直す必要はありません。現在お使いのExcelファイルや、書き込みのある紙の地図（写真・コピー等）をお預かりし、当社でシステムへの初期登録・ピン立て作業を代行いたします。
+            </div>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-white">
+          <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-slate-900 hover:bg-slate-50 transition">
+            <span class="flex items-center gap-3 text-base sm:text-lg">
+              <span class="text-brand font-num font-black text-xl">Q.</span>
+              <span>登録した地図データや活動情報のセキュリティ・権限管理は安全ですか？</span>
+            </span>
+            <svg class="faq-icon w-5 h-5 text-slate-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer px-6">
+            <div class="pb-5 pt-1 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100">
+              はい、通信はすべてSSL暗号化されており、ログイン時の認証セキュリティやスタッフごとの閲覧・編集権限の管理にも対応しています。また、システム内に登録されたデータの権利はすべて事務所様に帰属し、秘密保持を徹底しております。
+            </div>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-white">
+          <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-slate-900 hover:bg-slate-50 transition">
+            <span class="flex items-center gap-3 text-base sm:text-lg">
+              <span class="text-brand font-num font-black text-xl">Q.</span>
+              <span>公開までの期間と、素材提出のルールについて教えてください。</span>
+            </span>
+            <svg class="faq-icon w-5 h-5 text-slate-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer px-6">
+            <div class="pb-5 pt-1 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100">
+              必要データ・素材一式をご提出いただいてから、プランAは約1週間〜10日、プランBは約3週間〜1ヶ月が目安です。万が一期限までに写真や原稿が揃わない場合でも、仮素材（ダミーデータ）での先行納品によりシステムを先に使い始めることができます。お急ぎの場合は「特急スピード公開オプション」もご利用いただけます。
+            </div>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-white">
+          <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-slate-900 hover:bg-slate-50 transition">
+            <span class="flex items-center gap-3 text-base sm:text-lg">
+              <span class="text-brand font-num font-black text-xl">Q.</span>
+              <span>導入後の操作レクチャーやサポート体制はどうなっていますか？</span>
+            </span>
+            <svg class="faq-icon w-5 h-5 text-slate-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer px-6">
+            <div class="pb-5 pt-1 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100">
+              導入時には事務所スタッフ様向けに30分〜1時間程度の操作説明（対面またはオンライン）を実施します。本番運用開始後も、チャット・お電話でのご質問対応や項目の微調整など、1客1件で誠実に伴走サポートいたしますので、ITが苦手なスタッフ様でも安心です。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. 無料デモ体験・お問い合わせフォーム ==================== -->
+  <section id="contact" class="py-16 sm:py-24 bg-gradient-to-b from-brand-bg to-blue-100/60 border-t border-slate-200">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-brand-dark text-white font-bold text-xs sm:text-sm mb-3 shadow-xs">
+          まずは実際の画面をご覧ください
         </span>
-      </a>
-      <div>
-        <nav class="foot-nav" aria-label="フッター">
-          <a href="#worries">よくあるお悩み</a>
-          <a href="#solutions">解決できること</a>
-          <a href="#values">大切にしている3つのコト</a>
-          <a href="#plans">料金プラン</a>
-          <a href="#schedule">導入スケジュール</a>
-        </nav>
-        <p class="copy">© Create-to-one. All Rights Reserved.</p>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 leading-tight">
+          無料デモ体験・お問い合わせ
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
+          「実際のスマホ画面を5分だけ見てみたい」「うちの選挙区だとどう使えるか相談したい」など、<br class="hidden sm:inline">
+          お気軽にお問い合わせください。強引な営業は一切いたしません。
+        </p>
+      </div>
+
+      <!-- フォームカード -->
+      <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-200/80">
+        <form id="demoForm" action="https://formspree.io/f/xeagyjpq" method="POST" accept-charset="UTF-8" class="space-y-6">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0;">
+          <input type="hidden" name="_subject" value="Mapping特設ページからのご相談">
+          
+          <!-- 事務所名・団体名 -->
+          <div>
+            <label for="officeName" class="block text-sm font-black text-slate-800 mb-2">
+              事務所名・団体名 <span class="ml-1.5 px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-bold">必須</span>
+            </label>
+            <input type="text" id="officeName" name="officeName" required placeholder="例：〇〇〇〇事務所" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none text-slate-800 text-sm sm:text-base transition">
+          </div>
+
+          <!-- ご担当者名 -->
+          <div>
+            <label for="contactName" class="block text-sm font-black text-slate-800 mb-2">
+              ご担当者名 <span class="ml-1.5 px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-bold">必須</span>
+            </label>
+            <input type="text" id="contactName" name="contactName" required placeholder="例：山田 太郎（秘書）" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none text-slate-800 text-sm sm:text-base transition">
+          </div>
+
+          <!-- 連絡先メール ＆ お電話番号 -->
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="email" class="block text-sm font-black text-slate-800 mb-2">
+                連絡先メールアドレス <span class="ml-1.5 px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-bold">必須</span>
+              </label>
+              <input type="email" id="email" name="email" required placeholder="例：info@example.jp" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none text-slate-800 font-num text-sm sm:text-base transition">
+            </div>
+            <div>
+              <label for="phone" class="block text-sm font-black text-slate-800 mb-2">
+                お電話番号 <span class="ml-1.5 px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-bold">必須</span>
+              </label>
+              <input type="tel" id="phone" name="phone" required placeholder="例：090-1234-5678" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none text-slate-800 font-num text-sm sm:text-base transition">
+            </div>
+          </div>
+
+          <!-- ご希望プラン選択 -->
+          <div>
+            <label for="planSelect" class="block text-sm font-black text-slate-800 mb-2">
+              ご希望プラン選択 <span class="ml-1.5 px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-bold">必須</span>
+            </label>
+            <select id="planSelect" name="plan" required class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none text-slate-800 font-bold text-sm sm:text-base transition">
+              <option value="まずは5分間の無料デモ画面を見たい">まずは5分間の無料デモ画面を見たい</option>
+              <option value="プランA：システム単体プラン">プランA：システム単体プラン（初期費用50,000円〜／月額10,000円〜）</option>
+              <option value="プランB：HP制作＋システムセット">プランB：HP制作＋システムセット（HP制作費150,000円〜／初期導入費0円）</option>
+              <option value="特急スピード公開オプションについて相談したい">特急スピード公開オプションについて相談したい（+30,000円〜50,000円）</option>
+            </select>
+          </div>
+
+          <!-- ご相談内容 -->
+          <div>
+            <label for="message" class="block text-sm font-black text-slate-800 mb-2">
+              ご相談内容 <span class="ml-1.5 px-2 py-0.5 rounded bg-slate-200 text-slate-600 text-xs font-bold">任意</span>
+            </label>
+            <textarea id="message" name="message" rows="3" placeholder="例：来週の火曜か水曜の午後にデモ画面を見せてほしい、現在の掲示板数（約150ヶ所）での見積もりが知りたい など" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-brand focus:ring-2 focus:ring-brand/20 outline-none text-slate-800 text-sm sm:text-base transition"></textarea>
+          </div>
+
+          <!-- 送信ボタン -->
+          <div class="pt-2">
+            <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-brand-accent hover:bg-brand-accentHover text-white font-black text-base sm:text-lg shadow-lg shadow-orange-500/25 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+              <span>無料デモ体験・相談を申し込む</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- 送信完了メッセージ（初期非表示） -->
+        <div id="formSuccess" class="hidden text-center py-8 space-y-4">
+          <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <h3 class="text-2xl font-black text-slate-900">お問い合わせを受け付けました！</h3>
+          <p class="text-sm sm:text-base text-slate-600 max-w-md mx-auto leading-relaxed">
+            ご入力いただきありがとうございます。内容を確認のうえ、Create-to-one担当者より1営業日以内にご連絡いたします。
+          </p>
+          <div class="pt-4">
+            <button type="button" onclick="resetDemoForm()" class="px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+              入力画面に戻る
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 10. フッター ==================== -->
+  <footer class="bg-brand-dark text-white py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="text-center sm:text-left">
+        <div class="flex items-center justify-center sm:justify-start gap-2.5 mb-2">
+          <div class="w-9 h-9 rounded-xl bg-white overflow-hidden shadow-sm shrink-0">
+            <svg class="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="mapBgFtr" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f8fafc"/>
+                  <stop offset="100%" stop-color="#dbeafe"/>
+                </linearGradient>
+                <linearGradient id="pinGradFtr" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0ea5e9"/>
+                  <stop offset="55%" stop-color="#2563eb"/>
+                  <stop offset="100%" stop-color="#1d4ed8"/>
+                </linearGradient>
+              </defs>
+              <rect width="100" height="100" rx="22" fill="url(#mapBgFtr)"/>
+              <path d="M0 60 L100 40 M0 82 L100 62 M25 45 L45 100 M65 38 L85 100" stroke="#ffffff" stroke-width="5"/>
+              <path d="M8 62 L23 59 L31 82 L14 86 Z" fill="#86efac" opacity="0.7"/>
+              <path d="M42 54 L63 50 L71 73 L49 78 Z" fill="#bae6fd" opacity="0.8"/>
+              <ellipse cx="50" cy="72" rx="30" ry="11" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.6"/>
+              <ellipse cx="50" cy="72" rx="18" ry="6.5" fill="none" stroke="#0284c7" stroke-width="2.5" opacity="0.85"/>
+              <path d="M16 62 C6 50 38 30 84 26 C95 36 66 56 26 65" fill="none" stroke="#06b6d4" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="84" cy="26" r="4.5" fill="#ffffff"/>
+              <path d="M50 13 C35 13 24 24 24 39 C24 55 50 72 50 72 C50 72 76 55 76 39 C76 24 65 13 50 13 Z" fill="url(#pinGradFtr)"/>
+              <circle cx="50" cy="38" r="10.5" fill="#ffffff"/>
+            </svg>
+          </div>
+          <span class="font-bold text-lg tracking-tight">Mapping by Create-to-one</span>
+        </div>
+        <p class="text-xs text-blue-200">
+          政治活動支援システム『Mapping』開発・運営 ／ 議員・立候補予定者向けホームページ制作
+        </p>
+      </div>
+
+      <div class="text-center sm:text-right text-xs text-blue-200">
+        <div class="flex flex-wrap justify-center sm:justify-end gap-4 mb-2 font-bold text-white">
+          <a href="#pain" class="hover:underline">よくあるお悩み</a>
+          <a href="#solution" class="hover:underline">解決できること</a>
+          <a href="#commitments" class="hover:underline">大切にしている3つのコト</a>
+          <a href="#pricing" class="hover:underline">料金プラン</a>
+          <a href="#flow" class="hover:underline">導入スケジュール</a>
+        </div>
+        <p>&copy; Create-to-one. All Rights Reserved.</p>
       </div>
     </div>
   </footer>
 
+  <!-- スマホ閲覧時の下部固定CTAバー -->
+  <div class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 p-3 md:hidden shadow-[0_-4px_15px_rgba(0,0,0,0.08)]">
+    <a href="#contact" class="w-full py-3 rounded-xl bg-brand-accent text-white font-black text-sm flex items-center justify-center gap-2 shadow">
+      <span>5分でわかる無料デモ・相談</span>
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <!-- インタラクティブ制御用 JavaScript -->
   <script>
-    (function () {
-      var head = document.getElementById("site-head");
-      var menu = document.getElementById("menu-btn");
-      var nav = document.getElementById("site-nav");
-      if (menu && head && nav) {
-        menu.addEventListener("click", function () {
-          var open = head.classList.toggle("is-open");
-          menu.setAttribute("aria-expanded", open ? "true" : "false");
-          menu.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
-        });
-        nav.addEventListener("click", function (event) {
-          if (event.target.closest("a")) {
-            head.classList.remove("is-open");
-            menu.setAttribute("aria-expanded", "false");
-            menu.setAttribute("aria-label", "メニューを開く");
-          }
-        });
+    // Q&Aアコーディオン開閉
+    document.querySelectorAll('.faq-toggle').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.closest('.faq-item');
+        item.classList.toggle('active');
+      });
+    });
+
+    // 料金プランボタンからフォームのセレクトボックスを自動選択
+    function selectPlan(planValue) {
+      const selectEl = document.getElementById('planSelect');
+      if (selectEl) {
+        selectEl.value = planValue;
       }
-      var form = document.getElementById("mapping-form");
-      var thanks = document.getElementById("form-thanks");
-      var error = document.getElementById("form-error");
-      if (!form || !thanks) return;
-      form.addEventListener("submit", function (event) {
-        event.preventDefault();
-        error.hidden = true;
-        if (!form.reportValidity()) return;
-        var button = form.querySelector("button[type='submit']");
-        var honeypot = form.querySelector("[name='_gotcha']");
+    }
+
+    // フォーム送信（Formspreeへ送り、画面だけ「受け付けました」に切り替える）
+    const demoForm = document.getElementById('demoForm');
+    const formSuccess = document.getElementById('formSuccess');
+
+    if (demoForm) {
+      demoForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var honeypot = demoForm.querySelector('[name="_gotcha"]');
+        if (honeypot && honeypot.value) {
+          demoForm.classList.add('hidden');
+          formSuccess.classList.remove('hidden');
+          return;
+        }
+        var button = demoForm.querySelector('button[type="submit"]');
+        var original = button.innerHTML;
         button.disabled = true;
-        var original = button.textContent;
-        button.textContent = "送信しています";
-        if (honeypot && honeypot.value) { showThanks(); return; }
-        fetch(form.action, {
-          method: "POST",
-          headers: { Accept: "application/json" },
-          body: new FormData(form)
+        fetch(demoForm.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(demoForm)
         }).then(function (response) {
-          if (!response.ok) throw new Error("send-failed");
-          showThanks();
+          if (!response.ok) throw new Error('send-failed');
+          demoForm.classList.add('hidden');
+          formSuccess.classList.remove('hidden');
         }).catch(function () {
-          error.textContent = "送信できませんでした。通信状況をご確認のうえ、もう一度お試しください。";
-          error.hidden = false;
           button.disabled = false;
-          button.textContent = original;
+          button.innerHTML = original;
+          window.alert('送信できませんでした。通信状況をご確認のうえ、もう一度お試しください。');
         });
       });
-      function showThanks() {
-        form.hidden = true;
-        thanks.hidden = false;
-        thanks.focus();
-      }
-    })();
+    }
+
+    function resetDemoForm() {
+      demoForm.reset();
+      formSuccess.classList.add('hidden');
+      demoForm.classList.remove('hidden');
+    }
   </script>
 </body>
 </html>
